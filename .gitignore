@@ -1,0 +1,40 @@
+# Environment & Local Secret Overrides
+.env
+.env.*
+!.env.example
+config/database.local.php
+config/*.local.php
+
+# Runtime Logs & Local Mail Outbox (keep storage/.htaccess)
+storage/*
+!storage/.htaccess
+*.log
+
+# Dependency & Package Directories (if introduced later)
+vendor/
+node_modules/
+
+# PHP & Cache Artifacts
+.phpunit.result.cache
+*.cache
+
+# Temporary & Backup Files
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# OS Generated Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+.DS_Store
+._*
+
+# IDE / Editor Directories
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
