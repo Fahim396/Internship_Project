@@ -469,6 +469,26 @@ function initAddEmployee() {
     const form = document.getElementById('addEmployeeForm');
     const saveBtn = document.getElementById('saveEmployeeBtn');
     const tlSelect = document.getElementById('teamLeaderId');
+    const deptSelect = document.getElementById('department');
+    const passwordInput = document.getElementById('password');
+
+    if (passwordInput) {
+        passwordInput.value = '';
+        setTimeout(() => {
+            if (!passwordInput.matches(':focus')) {
+                passwordInput.value = '';
+            }
+        }, 100);
+    }
+
+    if (deptSelect) {
+        App.api('api/admin/employees.php?limit=1').then((res) => {
+            const departments = (res.data && res.data.departments) ? res.data.departments : [];
+            deptSelect.innerHTML = '<option value="">Select Department</option>' +
+                departments.map((d) => `<option value="${App.escapeHtml(d)}">${App.escapeHtml(d)}</option>`).join('');
+            deptSelect.value = '';
+        }).catch(() => {});
+    }
 
     if (tlSelect) {
         fetchAllTeamLeadersOptions(tlSelect, 'Unassigned (Optional)');

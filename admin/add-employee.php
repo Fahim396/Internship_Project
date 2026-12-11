@@ -19,7 +19,7 @@ render_app_header('Add Employee', 'add-employee', $admin);
         <h3 class="card-title">Employee Details &amp; Account Setup</h3>
     </div>
     <div class="card-body">
-        <form id="addEmployeeForm" novalidate>
+        <form id="addEmployeeForm" autocomplete="off" novalidate>
             <div class="form-grid-2">
                 <div class="form-group">
                     <label for="employeeCode" class="form-label">Employee ID <span class="required">*</span></label>
@@ -36,7 +36,7 @@ render_app_header('Add Employee', 'add-employee', $admin);
                 <div class="form-group">
                     <label for="email" class="form-label">Work Email <span class="required">*</span></label>
                     <input type="email" id="email" name="email" class="form-control"
-                           placeholder="sarah@company.com" required>
+                           placeholder="sarah@company.com" autocomplete="off" required>
                 </div>
 
                 <div class="form-group">
@@ -53,8 +53,9 @@ render_app_header('Add Employee', 'add-employee', $admin);
 
                 <div class="form-group">
                     <label for="department" class="form-label">Department <span class="required">*</span></label>
-                    <input type="text" id="department" name="department" class="form-control"
-                           placeholder="e.g., Engineering" required>
+                    <select id="department" name="department" class="form-control" autocomplete="off" required>
+                        <option value="">Select Department</option>
+                    </select>
                 </div>
 
                 <div class="form-group">
@@ -72,8 +73,9 @@ render_app_header('Add Employee', 'add-employee', $admin);
 
                 <div class="form-group form-span-2">
                     <label for="password" class="form-label">Initial Login Password <span class="required">*</span></label>
-                    <input type="password" id="password" name="password" class="form-control"
-                           placeholder="Minimum 6 characters" minlength="6" required>
+                    <input type="password" id="password" name="employee_initial_password" class="form-control"
+                           placeholder="Minimum 6 characters" minlength="6" autocomplete="new-password"
+                           value="" readonly onfocus="this.removeAttribute('readonly');" required>
                 </div>
             </div>
 

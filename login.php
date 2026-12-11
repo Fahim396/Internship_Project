@@ -123,26 +123,6 @@ $loggedOut = isset($_GET['logged_out']);
                     Sign In as Employee
                 </button>
             </form>
-
-            <div class="auth-links-footer">
-                <span>New Employee or Team Leader?</span>
-                <a href="<?= e(url('register.php')) ?>">Register Here</a>
-            </div>
-
-            <div class="demo-credentials">
-                <div class="demo-title">Demo Access (Click to Autofill)</div>
-                <div class="demo-actions">
-                    <button type="button" class="btn btn-sm btn-outline" id="fillEmployeeDemo">
-                        Employee Demo
-                    </button>
-                    <button type="button" class="btn btn-sm btn-outline" id="fillLeaderDemo">
-                        Team Leader Demo
-                    </button>
-                    <button type="button" class="btn btn-sm btn-outline" id="fillAdminDemo">
-                        Admin Demo
-                    </button>
-                </div>
-            </div>
         </div>
     </div>
 </div>

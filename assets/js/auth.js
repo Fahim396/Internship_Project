@@ -43,9 +43,6 @@ function initLoginForm() {
     const errorBox = document.getElementById('loginError');
     const portalTabs = document.querySelectorAll('.portal-tab');
     const togglePasswordBtn = document.getElementById('togglePasswordBtn');
-    const fillEmployeeDemo = document.getElementById('fillEmployeeDemo');
-    const fillLeaderDemo = document.getElementById('fillLeaderDemo');
-    const fillAdminDemo = document.getElementById('fillAdminDemo');
 
     function setPortal(portal) {
         roleInput.value = portal;
@@ -75,30 +72,6 @@ function initLoginForm() {
             const isPassword = passwordInput.type === 'password';
             passwordInput.type = isPassword ? 'text' : 'password';
             togglePasswordBtn.textContent = isPassword ? 'Hide' : 'Show';
-        });
-    }
-
-    if (fillEmployeeDemo) {
-        fillEmployeeDemo.addEventListener('click', () => {
-            setPortal('employee');
-            emailInput.value = 'arafat.rahman@company.com';
-            passwordInput.value = 'Employee@123';
-        });
-    }
-
-    if (fillLeaderDemo) {
-        fillLeaderDemo.addEventListener('click', () => {
-            setPortal('team_leader');
-            emailInput.value = 'leader@company.com';
-            passwordInput.value = 'Leader@123';
-        });
-    }
-
-    if (fillAdminDemo) {
-        fillAdminDemo.addEventListener('click', () => {
-            setPortal('admin');
-            emailInput.value = 'admin@company.com';
-            passwordInput.value = 'Admin@123';
         });
     }
 
