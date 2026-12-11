@@ -1,11 +1,10 @@
 /**
- * Public Auth Pages Controller: Login, Registration, Forgot Password, Set/Reset Password, & Guest Theme
+ * Public Auth Pages Controller: Login, Forgot Password, Set/Reset Password, & Guest Theme
  */
 
 document.addEventListener('DOMContentLoaded', () => {
     initGuestThemeToggle();
     if (document.getElementById('loginForm')) initLoginForm();
-    if (document.getElementById('registerForm')) initRegisterForm();
     if (document.getElementById('forgotPasswordForm')) initForgotPasswordForm();
     if (document.getElementById('resetPasswordCard')) initResetPasswordPage();
 });
@@ -104,52 +103,6 @@ function initLoginForm() {
             errorBox.hidden = false;
             submitBtn.disabled = false;
             submitBtn.textContent = originalText;
-        }
-    });
-}
-
-function initRegisterForm() {
-    const form = document.getElementById('registerForm');
-    const errorBox = document.getElementById('registerError');
-    const successBox = document.getElementById('registerSuccess');
-    const submitBtn = document.getElementById('registerSubmitBtn');
-
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        errorBox.hidden = true;
-        successBox.hidden = true;
-
-        const payload = {
-            role: document.getElementById('regRole').value,
-            full_name: document.getElementById('regFullName').value.trim(),
-            email: document.getElementById('regEmail').value.trim(),
-            phone: document.getElementById('regPhone').value.trim(),
-            designation: document.getElementById('regDesignation').value.trim(),
-        };
-
-        if (!payload.full_name || !payload.email || !payload.phone || !payload.designation) {
-            errorBox.textContent = 'Please fill in all required registration fields.';
-            errorBox.hidden = false;
-            return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting...';
-
-        try {
-            const res = await App.api('api/auth/register.php', {
-                method: 'POST',
-                body: payload,
-            });
-            successBox.textContent = res.message;
-            successBox.hidden = false;
-            form.reset();
-        } catch (err) {
-            errorBox.textContent = err.message || 'Registration failed.';
-            errorBox.hidden = false;
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Submit Registration Request';
         }
     });
 }
